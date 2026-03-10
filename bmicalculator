@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BMI Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background-color: #fff;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input[type="number"], input[type="submit"] {
+            padding: 8px;
+            margin: 5px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>BMI Calculator</h2>
+    <form method="post" action="">
+        <label for="weight">Weight (kg):</label>
+        <input type="number" name="weight" id="weight" step="0.1" required>
+
+        <label for="height">Height (m):</label>
+        <input type="number" name="height" id="height" step="0.01" required>
+
+        <input type="submit" name="calculate" value="Calculate BMI">
+    </form>
+
+    <?php
+    if(isset($_POST['calculate'])){
+        $weight = $_POST['weight'];
+        $height = $_POST['height'];
+
+        if($height > 0){
+            $bmi = $weight / ($height * $height);
+            $bmi = round($bmi, 2);
+
+            echo "<h3>Your BMI: $bmi</h3>";
+
+            if($bmi < 18.5){
+                echo "<p>Category: Underweight</p>";
+            } elseif($bmi < 24.9){
+                echo "<p>Category: Normal weight</p>";
+            } elseif($bmi < 29.9){
+                echo "<p>Category: Overweight</p>";
+            } else {
+                echo "<p>Category: Obese</p>";
+            }
+        } else {
+            echo "<p>Please enter a valid height.</p>";
+        }
+    }
+    ?>
+</div>
+
+</body>
+</html>
